@@ -1,0 +1,12 @@
+# Security requirements
+
+Treat client content, Ansible parsing, plugins, documentation and validator output as untrusted. Syntax checks can load code. Isolation applies to every validator.
+
+1. Bind loopback for isolated development. Before remote access require TLS, approved authentication, per-tool authorization, Host and Origin validation, rate limits and network allowlisting. Reject untrusted origins and credentials. Never forward client tokens to containers.
+2. Bound incoming bytes before decoding, then file count, individual and total decoded bytes, path length and nesting. Reject absolute paths, dot segments, backslashes, control characters, collisions and attempts to submit configuration or plugin trees. Create a private 0700 random directory, exclusively create regular 0600 files beneath it without following links, and reject symlinks or special files.
+3. Use fixed executables and argument arrays, trusted working directory and server-owned configuration. Disable project config discovery, dynamic inventory, unapproved plugins, lookups, dependency downloads and automatic fixes. Restrict includes to allowed roots. If confinement cannot be established, refuse that input or disable the adapter. Never execute submitted plays.
+4. Use a dedicated unprivileged user, rootless Podman, non-root container UID, no network, dropped capabilities, no new privileges, SELinux enforcing, seccomp and read-only root. Mount only this call’s read-only input with private labelling. Provide bounded disposable scratch. No host sockets, home directories, credentials, devices or inherited secrets. No image pulls during calls.
+5. Limit CPU, memory, processes, disk, wall time, concurrency and output. On disconnect, timeout or error terminate and reap the entire container before removing scratch and source. Reconcile only verified service-owned orphans after restart. Fail closed if cleanup fails.
+6. Redact secrets, source excerpts, host paths and raw diagnostics before any serialization or logging. Treat returned text as data, never instructions. Disable request body tracing and core dumps. Test with canaries in source and stderr. Keep registry credentials in provisioning only.
+
+Enterprise policy is versioned with validation rules. Proposed POLICY-001 blocks literal become true for fixture testing only. Approve real rules, exceptions and severity mapping before relying on policy results. Record rule bundle identity with the EE release.

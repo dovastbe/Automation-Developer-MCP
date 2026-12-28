@@ -1,0 +1,24 @@
+{
+  "tool": "ansible_syntax_check",
+  "request_id": "demo-6",
+  "version": "0.1",
+  "ee_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "status": "fail",
+  "data": {
+    "checks": [
+      "ansible_syntax_check"
+    ],
+    "errors": 1,
+    "warnings": 0
+  },
+  "findings": [
+    {
+      "check": "ansible_syntax_check",
+      "severity": "error",
+      "rule": "unknown-action",
+      "path": "site.yml",
+      "message": "Cannot resolve the requested action",
+      "remediation": "Choose an installed module from list_modules."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "tool": "ansible_syntax_check",
+  "request_id": "demo-6",
+  "version": "0.1",
+  "ee_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "status": "pass",
+  "data": {
+    "checks": [
+      "ansible_syntax_check"
+    ],
+    "errors": 0,
+    "warnings": 0
+  },
+  "findings": []
+}

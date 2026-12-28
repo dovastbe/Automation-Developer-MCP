@@ -1,0 +1,11 @@
+{
+  "name": "yaml_lint",
+  "arguments": {
+    "files": [
+      {
+        "path": "site.yml",
+        "content": "---\na: 1\na: 2\n"
+      }
+    ]
+  }
+}

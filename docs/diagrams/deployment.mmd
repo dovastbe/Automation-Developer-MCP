@@ -1,0 +1,12 @@
+flowchart LR
+  A[Internal AI platform] -->|Authenticated HTTPS before remote use| B
+  subgraph VM[RHEL 9 VM]
+    B[Access boundary] --> S[systemd Python 3.12 FastMCP]
+    S --> P[Rootless Podman]
+    P --> E[Offline validation EE]
+    W[Private temporary files] -->|Read only| E
+    I[Verified local image] --> P
+  end
+  C[Custom AAP 2.7 Core 2.16 EE] --> D[Controlled build]
+  D --> G[Enterprise registry]
+  G -->|Provision by digest| I

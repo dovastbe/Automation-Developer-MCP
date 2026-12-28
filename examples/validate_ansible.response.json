@@ -1,0 +1,18 @@
+{
+  "tool": "validate_ansible",
+  "request_id": "demo-8",
+  "version": "0.1",
+  "ee_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "status": "pass",
+  "data": {
+    "checks": [
+      "yaml_lint",
+      "ansible_lint",
+      "ansible_syntax_check",
+      "security_scan"
+    ],
+    "errors": 0,
+    "warnings": 0
+  },
+  "findings": []
+}

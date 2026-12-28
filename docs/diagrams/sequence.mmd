@@ -1,0 +1,17 @@
+sequenceDiagram
+  participant A as AI platform
+  participant S as MCP
+  participant R as Runner
+  A->>S: Discover approved modules
+  S-->>A: Catalogue and digest
+  loop Each independent draft
+    A->>S: validate_ansible with all files
+    alt Invalid input
+      S-->>A: Reject before staging
+    else Admitted
+      S->>R: Stage and run bounded checks
+      R-->>S: Reports or execution error
+      S->>S: Redact, stop containers and clean up
+      S-->>A: Pass, fail or error
+    end
+  end

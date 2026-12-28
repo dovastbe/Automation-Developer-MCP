@@ -1,0 +1,12 @@
+{
+  "name": "validate_ansible",
+  "arguments": {
+    "files": [
+      {
+        "path": "site.yml",
+        "content": "---\n- name: Verify example\n  hosts: localhost\n  gather_facts: false\n  tasks:\n    - name: Print greeting\n      ansible.builtin.debug:\n        msg: Hello\n"
+      }
+    ],
+    "entrypoint": "site.yml"
+  }
+}

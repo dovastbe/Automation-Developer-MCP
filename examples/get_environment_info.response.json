@@ -1,0 +1,19 @@
+{
+  "tool": "get_environment_info",
+  "request_id": "demo-0",
+  "version": "0.1",
+  "ee_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "status": "ok",
+  "data": {
+    "core": "2.16.x",
+    "python": "fixture-only",
+    "base_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "validators": [
+      {
+        "name": "yamllint",
+        "version": "fixture"
+      }
+    ]
+  },
+  "findings": []
+}

@@ -1,0 +1,16 @@
+{
+  "tool": "list_collections",
+  "request_id": "demo-1",
+  "version": "0.1",
+  "ee_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "status": "ok",
+  "data": {
+    "collections": [
+      {
+        "name": "example.internal",
+        "version": "1.0.0"
+      }
+    ]
+  },
+  "findings": []
+}

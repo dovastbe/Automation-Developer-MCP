@@ -1,0 +1,6 @@
+{
+  "name": "list_modules",
+  "arguments": {
+    "collection": "ansible.builtin"
+  }
+}

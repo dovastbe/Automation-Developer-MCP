@@ -1,0 +1,12 @@
+{
+  "name": "validate_ansible",
+  "arguments": {
+    "files": [
+      {
+        "path": "../site.yml",
+        "content": ""
+      }
+    ],
+    "entrypoint": "site.yml"
+  }
+}

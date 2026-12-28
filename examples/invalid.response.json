@@ -1,0 +1,25 @@
+{
+  "tool": "yaml_lint",
+  "request_id": "demo-fail",
+  "version": "0.1",
+  "ee_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "status": "fail",
+  "data": {
+    "checks": [
+      "yaml_lint"
+    ],
+    "errors": 1,
+    "warnings": 0
+  },
+  "findings": [
+    {
+      "check": "yaml_lint",
+      "rule": "key-duplicates",
+      "severity": "error",
+      "path": "site.yml",
+      "line": 3,
+      "message": "Duplicate key a",
+      "remediation": "Keep one value for a."
+    }
+  ]
+}

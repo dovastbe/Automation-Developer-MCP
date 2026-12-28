@@ -1,0 +1,6 @@
+{
+  "name": "get_module_documentation",
+  "arguments": {
+    "module": "ansible.builtin.debug"
+  }
+}

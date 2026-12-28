@@ -1,0 +1,180 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "const": "validate_ansible"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "const": "0.1"
+        },
+        "ee_digest": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "checks": {
+              "const": [
+                "yaml_lint",
+                "ansible_lint",
+                "ansible_syntax_check",
+                "security_scan"
+              ]
+            },
+            "errors": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "warnings": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "checks",
+            "errors",
+            "warnings"
+          ],
+          "additionalProperties": false
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "check": {
+                "enum": [
+                  "yaml_lint",
+                  "ansible_lint",
+                  "ansible_syntax_check",
+                  "security_scan",
+                  "policy"
+                ]
+              },
+              "rule": {
+                "type": "string",
+                "minLength": 1
+              },
+              "severity": {
+                "enum": [
+                  "error",
+                  "warning",
+                  "info"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*(/[A-Za-z0-9_][A-Za-z0-9_.-]*)*\\.ya?ml$"
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "column": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "remediation": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "check",
+              "rule",
+              "severity",
+              "message"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "tool",
+        "request_id",
+        "version",
+        "ee_digest",
+        "status",
+        "data",
+        "findings"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "const": "validate_ansible"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "const": "0.1"
+        },
+        "status": {
+          "const": "error"
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "enum": [
+                "INVALID_INPUT",
+                "NOT_FOUND",
+                "EE_UNAVAILABLE",
+                "VALIDATOR_ERROR",
+                "TIMEOUT",
+                "LIMIT_EXCEEDED",
+                "CLEANUP_FAILED",
+                "BUSY"
+              ]
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1
+            },
+            "retryable": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "code",
+            "message",
+            "retryable"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "tool",
+        "request_id",
+        "version",
+        "status",
+        "error"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

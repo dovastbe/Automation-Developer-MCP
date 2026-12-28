@@ -1,0 +1,15 @@
+{
+  "tool": "ansible_lint",
+  "request_id": "demo-5",
+  "version": "0.1",
+  "ee_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "status": "pass",
+  "data": {
+    "checks": [
+      "ansible_lint"
+    ],
+    "errors": 0,
+    "warnings": 0
+  },
+  "findings": []
+}

@@ -1,0 +1,10 @@
+flowchart TD
+  F[FastMCP] --> G[Admission and schemas]
+  G --> C[Request coordinator]
+  C --> D[Discovery adapter]
+  C --> W[Private workspace]
+  W --> V[Validation adapters]
+  D --> R[Rootless runner]
+  V --> R
+  R --> N[Normalise and redact]
+  N --> X[Cleanup and response]

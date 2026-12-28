@@ -1,0 +1,11 @@
+{
+  "tool": "validate_ansible",
+  "request_id": "demo-reject",
+  "version": "0.1",
+  "status": "error",
+  "error": {
+    "code": "INVALID_INPUT",
+    "message": "Unsafe relative path",
+    "retryable": false
+  }
+}

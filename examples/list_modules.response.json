@@ -1,0 +1,13 @@
+{
+  "tool": "list_modules",
+  "request_id": "demo-2",
+  "version": "0.1",
+  "ee_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "status": "ok",
+  "data": {
+    "modules": [
+      "ansible.builtin.debug"
+    ]
+  },
+  "findings": []
+}

@@ -1,0 +1,15 @@
+{
+  "tool": "security_scan",
+  "request_id": "demo-7",
+  "version": "0.1",
+  "ee_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "status": "pass",
+  "data": {
+    "checks": [
+      "security_scan"
+    ],
+    "errors": 0,
+    "warnings": 0
+  },
+  "findings": []
+}
